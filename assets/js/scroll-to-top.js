@@ -5,6 +5,9 @@
  * to quickly return to the top of the page
  */
 document.addEventListener('DOMContentLoaded', function() {
+    // The default layout already provides #backToTop; don't add a second one.
+    if (document.getElementById('backToTop')) return;
+
     // Create the button element
     const scrollButton = document.createElement('button');
     scrollButton.id = 'scrollToTopBtn';

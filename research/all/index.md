@@ -112,17 +112,6 @@ title: All Research Articles - Critical Thinking Bug Bounty Podcast
         gap: 15px;
     }
 
-    .article-item {
-        background-color: var(--surface0);
-        padding: 15px;
-        border-radius: 5px;
-        border-left: 3px solid var(--blue);
-    }
-
-    .article-item:hover {
-        background-color: var(--surface1);
-    }
-
     .article-title {
         margin-top: 0;
         margin-bottom: 8px;
@@ -143,45 +132,6 @@ title: All Research Articles - Critical Thinking Bug Bounty Podcast
 
     .article-title a:hover {
         text-decoration: underline;
-    }
-
-    .article-subtitle {
-        font-size: 0.9em;
-        color: var(--subtext0);
-        margin-bottom: 10px;
-        font-style: italic;
-    }
-
-    .article-excerpt {
-        margin: 8px 0;
-        font-size: 0.85em;
-        color: var(--subtext0);
-        line-height: 1.4;
-    }
-
-    .article-meta {
-        font-size: 0.8em;
-        color: var(--overlay2);
-    }
-
-    .article-author {
-        color: var(--overlay2);
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-    }
-
-    .author-avatar {
-        width: 3em;
-        height: 3em;
-        border-radius: 50%;
-        object-fit: cover;
-        border: 1px solid var(--border-strong);
-        margin-left: 6px;
-    }
-
-    .article-date {
-        color: var(--overlay1);
     }
 
     .article-tags {
@@ -340,9 +290,14 @@ title: All Research Articles - Critical Thinking Bug Bounty Podcast
             <a href="/">Home</a> &raquo; <a href="/research/">Research</a> &raquo; <span>All Articles</span>
         </nav>
     
+<div class="list-toolbar">
 <div class="search-container">
-<input type="text" id="articleSearch" placeholder="Search articles..." oninput="searchArticles()">
-<button id="searchClear" onclick="clearSearch()">✕</button>
+<input type="text" id="articleSearch" placeholder="Search articles..." aria-label="Search articles" oninput="searchArticles()">
+<button id="searchClear" onclick="clearSearch()" aria-label="Clear search">✕</button>
+</div>
+<div id="pageSizeControls">
+    <!-- Page size controls will be loaded here -->
+</div>
 </div>
 
 <div class="filter-container" style="display: none;">
@@ -350,10 +305,6 @@ title: All Research Articles - Critical Thinking Bug Bounty Podcast
     <div class="filter-tags" id="filterTags">
         <!-- Tags will be populated dynamically -->
     </div>
-</div>
-
-<div id="pageSizeControls">
-    <!-- Page size controls will be loaded here -->
 </div>
 
 <div id="paginationInfo" class="pagination-info">

@@ -43,9 +43,12 @@
     --shell-bg-overlay-subtle: rgba(24, 24, 24, 0.7);
     --shell-text: #ffffff;
     --shell-text-faded: #777777;
-    --shell-accent: #58a6ff;
+    --shell-accent: #6fcbf3;
     --shell-border: #333333;
     --shell-border-strong: #444444;
+
+    /* Line under the navbar (CT themes use the brand gradient). */
+    --shell-rule: var(--shell-border);
 
     /* Logo:
        Auto-picked by JS based on --shell-bg luminance — light shells get
@@ -175,11 +178,13 @@
     --code-keyword: color-mix(in srgb, var(--peach) var(--code-accent-keep), #ffb86c);
 
     /* ── Brand ──────────────────────────────────────────────────────
-       Sampled from the "crit" and "thinking" glyphs in CTLogo.png.
-       Fixed marks, not theme palette: they must look the same on
-       every theme, the way the logo does. */
+       Brand colours. Fixed on every theme. */
     --brand-red:    #ea1c24;
     --brand-blue:   #6fcbf3;
+    --brand-green:  #69bc54;
+    --brand-grey:   #cccccc;
+    --brand-ink:    #808080;
+    --brand-gradient: linear-gradient(90deg, var(--brand-red) 0%, var(--brand-red) 30%, var(--brand-blue) 70%, var(--brand-blue) 100%);
 
     /* ── Accent chips (NEW / FEATURED / !important badges) ─────────
        A filled chip needs a background that carries white text on
@@ -232,15 +237,15 @@
     --flamingo:  #f2cdcd;
     --pink:      #f5c2e7;
     --mauve:     #a371f7;
-    --red:       #ff5252;
+    --red:       #ff3b41;   /* brand red, lightened for text */
     --maroon:    #eba0ac;
     --peach:     #d29922;
     --yellow:    #f9e2af;
-    --green:     #6bff77;
+    --green:     #69bc54;   /* brand green */
     --teal:      #94e2d5;
     --sky:       #89dceb;
     --sapphire:  #74c7ec;
-    --blue:      #58a6ff;
+    --blue:      #6fcbf3;   /* brand blue */
     --lavender:  #b4befe;
 
     /* ── Code surfaces ── */
@@ -264,11 +269,10 @@
     --shell-bg-overlay-subtle: rgba(24, 24, 24, 0.7);
     --shell-text: #ffffff;
     --shell-text-faded: #777777;
-    --shell-accent: #58a6ff;
+    --shell-accent: #6fcbf3;
     --shell-border: #333333;
     --shell-border-strong: #444444;
-
-    /* ── Banner ── */
+    --shell-rule: var(--brand-gradient);
 }
 
 [data-theme="ct-noir"] {
@@ -326,6 +330,7 @@
     --shell-accent: #ededed;
     --shell-border: #1a1a1a;
     --shell-border-strong: #2a2a2a;
+    --shell-rule: var(--brand-gradient);
 }
 
 /* ======================================================================
@@ -347,9 +352,9 @@
     background: transparent;
     border: 1px solid var(--shell-border);
     color: var(--shell-accent);
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
+    width: 28px;
+    height: 28px;
+    border-radius: 4px;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
@@ -362,7 +367,7 @@
 
 .theme-toggle:hover {
     border-color: var(--shell-accent);
-    background-color: rgba(88, 166, 255, 0.12);
+    background-color: color-mix(in srgb, var(--shell-accent) 12%, transparent);
 }
 
 .theme-toggle:focus-visible {
@@ -460,7 +465,7 @@
 }
 
 .theme-menu-dropdown .theme-option:hover {
-    background-color: rgba(88, 166, 255, 0.12);
+    background-color: color-mix(in srgb, var(--shell-accent) 12%, transparent);
     border-color: var(--shell-accent);
     color: var(--shell-accent);
 }
@@ -468,7 +473,7 @@
 .theme-menu-dropdown .theme-option.is-active {
     color: var(--shell-accent);
     border-color: var(--shell-accent);
-    background-color: rgba(88, 166, 255, 0.08);
+    background-color: color-mix(in srgb, var(--shell-accent) 8%, transparent);
 }
 
 .theme-menu-dropdown .theme-menu-sub {
@@ -481,8 +486,8 @@
         right: 10px;
     }
     .theme-toggle {
-        width: 30px;
-        height: 30px;
+        width: 26px;
+        height: 26px;
         font-size: 0.85em;
     }
     .theme-menu-dropdown {

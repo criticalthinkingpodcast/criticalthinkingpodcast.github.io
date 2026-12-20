@@ -13,7 +13,7 @@ let articles = [];
 
 // Function to create article HTML
 function createArticleHTML(article, isFeatured = false) {
-    const style = isFeatured ? 'background-color: rgba(88, 166, 255, 0.1); border-color: rgba(88, 166, 255, 0.3);' : '';
+    const style = isFeatured ? 'background-color: var(--blue-tint); border-color: var(--blue-glow);' : '';
     const thumbnailHTML = article.thumbnail ?
         `<div class="research-thumbnail">
             <img src="${article.thumbnail}" alt="${article.title}" onerror="this.parentElement.remove()">
