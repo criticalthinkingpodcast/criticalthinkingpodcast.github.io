@@ -53,47 +53,41 @@ document.addEventListener('DOMContentLoaded', function() {
         const isNew = isNewArticle(article.date);
         const newBadge = isNew ? '<span class="new-badge">NEW</span>' : '';
         
-        // Generate tags HTML if article has tags
-        let tagsHTML = '';
-        if (article.tags && article.tags.length > 0) {
-            tagsHTML = '<div class="article-tags">';
-            article.tags.forEach(tag => {
-                tagsHTML += `<span class="article-tag" data-tag="${tag}">${tag}</span>`;
-            });
-            tagsHTML += '</div>';
-        }
-        
+        // Card: meta row (date, tags), title, description, excerpt, author.
+        const tagsHTML = (article.tags || [])
+            .map(tag => `<span class="article-tag" data-tag="${tag}">${tag}</span>`).join('');
+
         // Get a short excerpt for the compact view
         let excerpt = '';
         if (article.summary && article.summary.length > 0) {
             const maxLength = 100; // Shorter excerpt for compact view
-            excerpt = article.summary.length > maxLength ? 
-                article.summary.substring(0, maxLength) + '...' : 
+            excerpt = article.summary.length > maxLength ?
+                article.summary.substring(0, maxLength) + '...' :
                 article.summary;
-                
-            excerpt = `<div class="article-excerpt">${excerpt}</div>`;
         }
-          // Create compact article HTML with improved layout
+
         return `
-            <div class="article-item">
-                <h3 class="article-title">
-                    <a href="${article.url}">${article.title}${newBadge}</a>
-                </h3>
-                ${article.description ? `<div class="article-subtitle">${article.description}</div>` : ''}
-                <div class="article-meta">
-                    <span class="article-date">${formatDate(article.date)}</span> ${article.author ? `• <span class="article-author"><span>${article.author}</span>${article.profile_picture ? `<img src="${article.profile_picture}" alt="${article.author}" class="author-avatar">` : ''}</span>` : ''}
+            <article class="ct-card">
+                <div class="ct-card-meta">
+                    <span class="ct-card-date">${formatDate(article.date)}</span>
+                    ${newBadge}
+                    <div class="article-tags">${tagsHTML}</div>
                 </div>
-                ${excerpt}
-                ${tagsHTML}
-            </div>
+                <h3 class="ct-card-title article-title"><a href="${article.url}">${article.title}</a></h3>
+                ${article.description ? `<p class="ct-card-desc">${article.description}</p>` : ''}
+                ${excerpt ? `<p class="ct-card-excerpt">${excerpt}</p>` : ''}
+                <div class="ct-card-foot">
+                    ${article.author ? `<span class="ct-card-author">${article.profile_picture ? `<img src="${article.profile_picture}" alt="${article.author}" class="ct-card-avatar">` : ''}${article.author}</span>` : '<span></span>'}
+                </div>
+            </article>
         `;
     }
     
     // Create page size controls
     function createPageSizeControls() {
         return `
-            <div class="page-size-controls" style="margin-bottom: 20px; text-align: center;">
-                <span style="color: #999; font-size: 0.9em; margin-right: 10px;">Items per page:</span>
+            <div class="page-size-controls" role="group" aria-label="Items per page">
+                <span class="page-size-label">Items per page:</span>
                 <button class="page-size-btn ${articlesPerPage === 10 ? 'active' : ''}" onclick="changePageSize(10)">10</button>
                 <button class="page-size-btn ${articlesPerPage === 30 ? 'active' : ''}" onclick="changePageSize(30)">30</button>
                 <button class="page-size-btn ${articlesPerPage === 50 ? 'active' : ''}" onclick="changePageSize(50)">50</button>
