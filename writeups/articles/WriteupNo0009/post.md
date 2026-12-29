@@ -25,3 +25,8 @@ Try not to share solutions too publicly. A writeup follows this post soon.
 ---
 
 - (2026/10/20) PS: CHALLENGE is OFFLINE. It was about a 0day in Chrome that allows bypassing any CSP. The writeup will be published once a fix release in the stable version. 
+
+Congrats to the solvers:
+1. Zonkor
+2. Skool
+3. Mk0
