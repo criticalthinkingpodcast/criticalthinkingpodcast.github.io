@@ -34,48 +34,41 @@ document.addEventListener('DOMContentLoaded', function() {
         const isNew = isNewWriteup(writeup.date);
         const newBadge = isNew ? '<span class="new-badge">NEW</span>' : '';
         
-        // Generate tags HTML if writeup has tags
-        let tagsHTML = '';
-        if (writeup.tags && writeup.tags.length > 0) {
-            tagsHTML = '<div class="article-tags">';
-            writeup.tags.forEach(tag => {
-                tagsHTML += `<span class="article-tag" data-tag="${tag}">${tag}</span>`;
-            });
-            tagsHTML += '</div>';
-        }
-        
+        // Card: meta row (date, tags), title, description, excerpt, author.
+        const tagsHTML = (writeup.tags || [])
+            .map(tag => `<span class="article-tag" data-tag="${tag}">${tag}</span>`).join('');
+
         // Get a short excerpt for the compact view
         let excerpt = '';
         if (writeup.summary && writeup.summary.length > 0) {
             const maxLength = 100; // Shorter excerpt for compact view
-            excerpt = writeup.summary.length > maxLength ? 
-                writeup.summary.substring(0, maxLength) + '...' : 
+            excerpt = writeup.summary.length > maxLength ?
+                writeup.summary.substring(0, maxLength) + '...' :
                 writeup.summary;
-                
-            excerpt = `<div class="article-excerpt">${excerpt}</div>`;
         }
-          
-        // Create compact writeup HTML with improved layout
+
         return `
-            <div class="article-item">
-                <h3 class="article-title">
-                    <a href="${writeup.url}">${writeup.title}${newBadge}</a>
-                </h3>
-                ${writeup.description ? `<div class="article-subtitle">${writeup.description}</div>` : ''}
-                <div class="article-meta">
-                    <span class="article-date">${formatDate(writeup.date)}</span> ${writeup.author ? `• <span class="article-author"><span>${writeup.author}</span>${writeup.profile_picture ? `<img src="${writeup.profile_picture}" alt="${writeup.author}" class="author-avatar">` : ''}</span>` : ''}
+            <article class="ct-card">
+                <div class="ct-card-meta">
+                    <span class="ct-card-date">${formatDate(writeup.date)}</span>
+                    ${newBadge}
+                    <div class="article-tags">${tagsHTML}</div>
                 </div>
-                ${excerpt}
-                ${tagsHTML}
-            </div>
+                <h3 class="ct-card-title article-title"><a href="${writeup.url}">${writeup.title}</a></h3>
+                ${writeup.description ? `<p class="ct-card-desc">${writeup.description}</p>` : ''}
+                ${excerpt ? `<p class="ct-card-excerpt">${excerpt}</p>` : ''}
+                <div class="ct-card-foot">
+                    ${writeup.author ? `<span class="ct-card-author">${writeup.profile_picture ? `<img src="${writeup.profile_picture}" alt="${writeup.author}" class="ct-card-avatar">` : ''}${writeup.author}</span>` : '<span></span>'}
+                </div>
+            </article>
         `;
     }
     
     // Create page size controls
     function createPageSizeControls() {
         return `
-            <div class="page-size-controls" style="margin-bottom: 20px; text-align: center;">
-                <span style="color: #999; font-size: 0.9em; margin-right: 10px;">Items per page:</span>
+            <div class="page-size-controls" role="group" aria-label="Items per page">
+                <span class="page-size-label">Items per page:</span>
                 <button class="page-size-btn ${articlesPerPage === 10 ? 'active' : ''}" onclick="changePageSize(10)">10</button>
                 <button class="page-size-btn ${articlesPerPage === 30 ? 'active' : ''}" onclick="changePageSize(30)">30</button>
                 <button class="page-size-btn ${articlesPerPage === 50 ? 'active' : ''}" onclick="changePageSize(50)">50</button>

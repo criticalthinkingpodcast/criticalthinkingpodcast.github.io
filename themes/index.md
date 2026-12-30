@@ -633,15 +633,15 @@ permalink: /themes/
     --flamingo:  #f2cdcd;
     --pink:      #f5c2e7;
     --mauve:     #a371f7;
-    --red:       #ff5252;
+    --red:       #ff3b41;
     --maroon:    #eba0ac;
     --peach:     #d29922;
     --yellow:    #f9e2af;
-    --green:     #6bff77;
+    --green:     #69bc54;
     --teal:      #94e2d5;
     --sky:       #89dceb;
     --sapphire:  #74c7ec;
-    --blue:      #58a6ff;
+    --blue:      #6fcbf3;
     --lavender:  #b4befe;
 
     /* Code surfaces */
@@ -668,7 +668,7 @@ permalink: /themes/
     --shell-bg-overlay-subtle: rgba(24, 24, 24, 0.7);
     --shell-text: #ffffff;
     --shell-text-faded: #777777;
-    --shell-accent: #58a6ff;
+    --shell-accent: #6fcbf3;
     --shell-border: #333333;
     --shell-border-strong: #444444;
 

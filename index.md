@@ -73,28 +73,6 @@ title: Research - Critical Thinking Bug Bounty Podcast
         text-align: center;
     }
 
-    .content-type-badge {
-        display: inline-block;
-        font-size: 0.7em;
-        padding: 4px 8px;
-        border-radius: 12px;
-        font-weight: 600;
-        margin-left: 10px;
-        vertical-align: middle;
-    }
-
-    .content-type-badge.research {
-        background-color: var(--blue-tint);
-        color: var(--blue);
-        border: 1px solid var(--blue);
-    }
-
-    .content-type-badge.writeup {
-        background-color: var(--green-tint);
-        color: var(--green);
-        border: 1px solid var(--green);
-    }
-
     .nav-buttons {
         display: flex;
         justify-content: center;
@@ -104,26 +82,14 @@ title: Research - Critical Thinking Bug Bounty Podcast
     }
 
     .article-list { margin-top: 30px; }
-    .article-item { background-color: var(--surface1); margin-bottom: 15px; padding: 15px; border-radius: 4px; border-left: 3px solid var(--blue); transition: all 0.3s ease; }
-    .article-item.writeup { border-left-color: var(--green); }
-    .article-item:hover { background-color: var(--surface2); transform: translateX(3px); }
     .article-title { margin-top: 0; margin-bottom: 8px; font-size: 1.2em; }
     .article-title a { color: var(--blue); text-decoration: none; }
     .article-title a code { background-color: var(--blue-tint); padding: 2px 6px; border-radius: 4px; color: var(--blue); font-size: inherit; }
-    .article-title.writeup a { color: var(--green); }
-    .article-title.writeup a code { color: var(--green); background-color: var(--green-tint); }
     .article-title a:hover { text-decoration: underline; }
-    .article-subtitle { font-size: 0.9em; color: var(--subtext0); margin-bottom: 8px; font-style: italic; }
-    .article-meta { font-size: 0.8em; color: var(--overlay2); margin-bottom: 8px; }
-    .article-author { display: inline-flex; align-items: center; gap: 6px; }
-    .author-avatar { width: 25px; height: 25px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border-strong); margin-left: 6px; }
     .article-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
     .article-tag { display: inline-block; font-size: 0.75em; padding: 3px 8px; background-color: var(--surface2); border-radius: 10px; color: var(--blue); }
-    .article-tag.writeup { color: var(--green); }
     .new-badge { background-color: var(--chip-red-bg); color: var(--chip-fg); padding: 3px 8px; border-radius: 3px; font-size: 0.7em; margin-left: 8px; }
-    .article-summary { margin-bottom: 10px; font-size: 0.85em; color: var(--subtext0); }
     .read-more { display: inline-block; padding: 6px 14px; background-color: var(--surface2); color: var(--blue); border-radius: 3px; text-decoration: none; font-size: 0.9em; transition: all 0.2s ease; }
-    .read-more.writeup { color: var(--green); }
     .read-more:hover { background-color: var(--border-strong); color: var(--text); }
     .all-articles { text-align: center; margin-top: 20px; }
     .all-articles-btn { display: inline-block; padding: 8px 16px; background-color: var(--surface2); color: var(--blue); border-radius: 4px; text-decoration: none; font-weight: 500; border: 1px solid var(--border-strong); transition: all 0.3s ease; font-size: 0.9em; }
@@ -182,8 +148,8 @@ title: Research - Critical Thinking Bug Bounty Podcast
     </div>
 
 <div class="nav-buttons">
-    <a href="/research/all" class="all-articles-btn">🔬 View All Research</a>
-    <a href="/writeups/all" class="all-articles-btn writeup">📝 View All Writeups</a>
+    <a href="/research/all" class="all-articles-btn"><svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6"/><path d="M10 3v6L4.5 18.5A1.7 1.7 0 0 0 6 21h12a1.7 1.7 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/></svg><span>View All Research</span><span class="btn-arrow" aria-hidden="true">→</span></a>
+    <a href="/writeups/all" class="all-articles-btn writeup"><svg class="btn-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span>View All Writeups</span><span class="btn-arrow" aria-hidden="true">→</span></a>
 </div>
 </div>
 

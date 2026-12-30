@@ -1,0 +1,461 @@
+/* ======================================================================
+   Brand layer: shared component styles, built on the theme tokens.
+
+   - Sharp corners: 2px for chips/controls, 4px for cards.
+   - Brand < > brackets mark navigation state.
+   - Content rules are scoped to #main_content so they win over the
+     per-page <style> blocks without !important.
+   ====================================================================== */
+
+:root {
+    --radius-sm: 2px;
+    --radius:    4px;
+}
+
+/* Section accent: research = blue, writeups = green. */
+#main_content { --accent: var(--blue); --accent-tint: var(--blue-tint); }
+#main_content .writeups-container,
+#main_content .writeup {
+    --accent: var(--green);
+    --accent-tint: var(--green-tint);
+}
+
+/* ── Navbar ─────────────────────────────────────────────────────────── */
+.site-nav {
+    background-color: var(--shell-bg);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+.site-nav::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--shell-rule);
+    opacity: 0.85;
+    pointer-events: none;
+}
+
+.site-nav-link {
+    position: relative;
+    padding: 10px 18px;
+    color: var(--shell-accent);
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.2s ease;
+}
+
+/* Hover/current page: brand brackets hug the word (<Episodes>).
+   Each bracket is 1ch wide with a -1ch margin, so it takes no space. */
+.site-nav-link::before,
+.site-nav-link::after {
+    display: inline-block;
+    width: 1ch;
+    color: var(--brand-ink);
+    opacity: 0;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.site-nav-link::before { content: '<'; margin-left: -1ch;  transform: translateX(3px); }
+.site-nav-link::after  { content: '>'; margin-right: -1ch; transform: translateX(-3px); }
+
+.site-nav-link:hover,
+.site-nav-link.is-active {
+    color: var(--shell-text);
+    text-decoration: none;
+}
+.site-nav-link:hover::before,
+.site-nav-link:hover::after,
+.site-nav-link.is-active::before,
+.site-nav-link.is-active::after {
+    opacity: 1;
+    transform: none;
+}
+
+/* ── Footer + back-to-top ───────────────────────────────────────────── */
+.site-footer {
+    background-color: var(--shell-bg);
+    border-top: 1px solid var(--shell-border);
+}
+
+.site-footer-link {
+    margin: 0 10px;
+    color: var(--shell-accent);
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: color 0.2s ease;
+}
+.site-footer-link:hover {
+    color: var(--shell-text);
+    text-decoration: none;
+}
+
+.site-footer-copy {
+    color: var(--shell-text-faded);
+    font-size: 0.85em;
+}
+
+.back-to-top {
+    border-radius: var(--radius);
+    background-color: var(--shell-bg-overlay-subtle);
+    color: var(--shell-accent);
+    border: 1px solid var(--shell-border);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    transition: opacity 0.3s, border-color 0.2s ease, color 0.2s ease;
+}
+.back-to-top:hover {
+    border-color: var(--shell-accent);
+    color: var(--shell-text);
+}
+
+.site-nav-link:focus-visible,
+.site-footer-link:focus-visible,
+.back-to-top:focus-visible {
+    outline: 2px solid var(--shell-accent);
+    outline-offset: 2px;
+}
+
+/* ── Tags ───────────────────────────────────────────────────────────── */
+#main_content .article-tag,
+#main_content .filter-tag,
+#main_content .post-tag {
+    display: inline-block;
+    padding: 1px 7px;
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--accent);
+    font-size: 0.75em;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+#main_content .article-tag::before,
+#main_content .filter-tag::before,
+#main_content .post-tag::before {
+    content: '#';
+    opacity: 0.5;
+}
+#main_content .article-tag:hover,
+#main_content .filter-tag:hover,
+#main_content .post-tag:hover,
+#main_content .filter-tag.active {
+    background-color: var(--accent-tint);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+/* NEW badge */
+#main_content .new-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: var(--radius-sm);
+    font-size: 0.6em;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    vertical-align: middle;
+}
+
+/* ── Post cards ─────────────────────────────────────────────────────────
+   meta row (type, date, tags)  →  title  →  text  →  author
+   The whole card is the link (the title's ::after covers it). */
+#main_content .article-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+#main_content .ct-card {
+    position: relative;
+    margin: 0;
+    padding: 18px 20px 14px;
+    border: 1px solid var(--border-subtle);
+    border-left: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background-color: var(--surface0);
+    text-align: left;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+#main_content .ct-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 45%, var(--border-subtle));
+    border-left-color: var(--accent);
+    background-color: var(--surface1);
+}
+
+#main_content .ct-card-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+    color: var(--overlay1);
+    font-size: 0.75em;
+    letter-spacing: 0.04em;
+}
+
+/* Post type in brand brackets: <research> / <writeup> */
+#main_content .ct-card-type { color: var(--accent); }
+#main_content .ct-card-type::before { content: '<'; color: var(--brand-ink); }
+#main_content .ct-card-type::after  { content: '>'; color: var(--brand-ink); }
+
+#main_content .ct-card .new-badge { margin-left: 0; }
+
+#main_content .ct-card-title {
+    margin: 0 0 6px;
+    font-size: 1.15em;
+    line-height: 1.4;
+}
+#main_content .ct-card-title a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+#main_content .ct-card-title a::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+}
+#main_content .ct-card:hover .ct-card-title a { color: var(--accent); }
+#main_content .ct-card-title a code {
+    background-color: var(--accent-tint);
+    color: var(--accent);
+}
+
+#main_content .ct-card-desc {
+    margin: 0 0 6px;
+    color: var(--subtext0);
+    font-size: 0.85em;
+    line-height: 1.6;
+}
+
+#main_content .ct-card-excerpt {
+    margin: 0 0 6px;
+    color: var(--overlay2);
+    font-size: 0.8em;
+    line-height: 1.6;
+}
+
+#main_content .ct-card-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--border-default);
+}
+
+/* Sits above the card-wide link so its own hover state works. */
+#main_content .ct-card-more {
+    position: relative;
+    z-index: 1;
+    padding: 3px 10px;
+    color: var(--accent);
+    font-size: 0.8em;
+}
+
+#main_content .ct-card-author {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--subtext1);
+    font-size: 0.8em;
+}
+#main_content .ct-card-avatar {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    border: 1px solid var(--border-strong);
+}
+
+/* Tags sit at the right of the meta row. The row is already 0.75em,
+   so the chip uses 1em here to keep its usual size. */
+#main_content .ct-card .article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 6px;
+    margin: 0 0 0 auto;
+}
+#main_content .ct-card .article-tag { font-size: 1em; }
+
+@media (max-width: 600px) {
+    #main_content .ct-card { padding: 14px 14px 12px; }
+    #main_content .ct-card-meta { flex-wrap: wrap; }
+    #main_content .ct-card .article-tags { justify-content: flex-start; margin: 2px 0 0; width: 100%; }
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────── */
+#main_content .all-articles-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 16px;
+    border: 1px solid var(--border-default);
+    background-color: var(--surface0);
+    color: var(--accent);
+    font-weight: 500;
+}
+#main_content .all-articles-btn:hover {
+    border-color: var(--accent);
+    background-color: var(--accent-tint);
+    color: var(--accent);
+}
+#main_content .btn-icon { flex-shrink: 0; }
+#main_content .btn-arrow { transition: transform 0.2s ease; }
+#main_content .all-articles-btn:hover .btn-arrow { transform: translateX(3px); }
+
+#main_content .article-title a code,
+#main_content .post-header h1 code {
+    border-radius: var(--radius-sm);
+    padding: 0 0.25em;
+}
+
+#main_content .read-more,
+#main_content .all-articles-btn,
+#main_content .submit-chip,
+#main_content .nav-button {
+    border-radius: var(--radius-sm);
+}
+
+/* ── List toolbar: [ > search ............ ] [Per page 10|30|50] ────── */
+#main_content .list-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 28px 0 10px;
+}
+
+#main_content .list-toolbar .search-container {
+    flex: 1;
+    max-width: none;
+    margin: 0;
+    align-items: center;
+}
+
+/* Terminal-style prompt in front of the input. */
+#main_content .search-container::before {
+    content: '>';
+    position: absolute;
+    left: 12px;
+    color: var(--accent);
+    font-weight: 600;
+    pointer-events: none;
+}
+
+#main_content #articleSearch {
+    height: 36px;
+    padding: 0 36px 0 30px;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-sm);
+    background-color: var(--mantle);
+    color: var(--text);
+    font-size: 0.85em;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#main_content #articleSearch::placeholder { color: var(--overlay1); }
+#main_content #articleSearch:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-tint);
+}
+
+#main_content #searchClear { transition: color 0.15s ease; }
+#main_content #searchClear:hover { color: var(--text); }
+
+/* Per-page: label + joined buttons, same height as the search box. */
+#main_content .page-size-controls {
+    display: flex;
+    align-items: center;
+    margin: 0;
+}
+
+#main_content .page-size-label {
+    margin-right: 10px;
+    color: var(--overlay1);
+    font-size: 0.75em;
+    white-space: nowrap;
+}
+
+#main_content .page-size-btn {
+    position: relative;
+    height: 36px;
+    min-width: 40px;
+    margin: 0 0 0 -1px;
+    padding: 0 10px;
+    border: 1px solid var(--border-default) !important;
+    border-radius: 0;
+    background-color: var(--mantle);
+    color: var(--overlay2);
+    font-size: 0.8em;
+}
+#main_content .page-size-btn:first-of-type { border-radius: var(--radius-sm) 0 0 var(--radius-sm); }
+#main_content .page-size-btn:last-of-type  { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+#main_content .page-size-btn:hover {
+    z-index: 1;
+    color: var(--text);
+    border-color: var(--border-strong) !important;
+}
+#main_content .page-size-btn.active {
+    z-index: 2;
+    background-color: var(--accent-tint);
+    border-color: var(--accent) !important;
+    color: var(--accent);
+}
+
+/* Result count, left-aligned with the cards. */
+#main_content .pagination-info {
+    margin: 0 0 12px;
+    text-align: left;
+    color: var(--overlay1);
+    font-size: 0.75em;
+}
+
+@media (max-width: 600px) {
+    #main_content .list-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    #main_content .page-size-controls { justify-content: flex-end; }
+}
+
+/* ── Pagination ─────────────────────────────────────────────────────── */
+#main_content .pagination a,
+#main_content .pagination span {
+    border-radius: var(--radius-sm);
+    transition: border-color 0.15s ease, color 0.15s ease;
+}
+#main_content .pagination a:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+#main_content .pagination .active span {
+    background-color: var(--accent-tint);
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+
+/* ── Post body: only corner radius, rendering otherwise untouched ─── */
+#main_content .post-content p code:not(pre *),
+#main_content .post-content li code:not(pre *),
+#main_content .post-content td code:not(pre *) {
+    border-radius: var(--radius-sm);
+}
+
+#main_content .post-content img { border-radius: var(--radius); }
+
+#main_content .highlight,
+#main_content div.highlight,
+#main_content .highlight pre {
+    border-radius: var(--radius);
+}
+
+#main_content .post-nav  { border-radius: var(--radius); }
+#main_content .author-card { border-radius: var(--radius); }
+
+.post-toc-mobile-toggle { border-radius: var(--radius); }

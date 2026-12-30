@@ -14,44 +14,33 @@ document.addEventListener('DOMContentLoaded', function() {
         // Check if the item is new based on type
         const isNew = type === 'research' ? isNewArticle(item.date) : isNewWriteup(item.date);
         const newBadge = isNew ? '<span class="new-badge">NEW</span>' : '';
-        
-        // Content type badge
-        const typeBadge = `<span class="content-type-badge ${type}">${type === 'research' ? 'RESEARCH' : 'WRITEUP'}</span>`;
-        
-        // Generate tags HTML if item has tags
-        let tagsHTML = '';
-        if (item.tags && item.tags.length > 0) {
-            tagsHTML = '<div class="article-tags">';
-            item.tags.slice(0, 3).forEach(tag => { // Limit to 3 tags for homepage
-                tagsHTML += `<span class="article-tag ${type}">${tag}</span>`;
-            });
-            tagsHTML += '</div>';
-        }
-        
+
+        // Limit to 3 tags for homepage
+        const tagsHTML = (item.tags || []).slice(0, 3)
+            .map(tag => `<span class="article-tag">${tag}</span>`).join('');
+
         // Extract first paragraph of summary or limit to 120 chars for single column
         let summary = item.summary;
         if (summary && summary.length > 120) {
             summary = summary.substring(0, 117) + '...';
         }
-        
-        // Create item HTML with type-specific styling
+
         return `
-            <div class="article-item ${type}">
-                <h3 class="article-title ${type}">
-                    <a href="${item.url}">${item.title}</a>
-                    ${typeBadge}
+            <article class="ct-card ${type === 'writeup' ? 'writeup' : ''}">
+                <div class="ct-card-meta">
+                    <span class="ct-card-type">${type}</span>
+                    <span class="ct-card-date">${formatDate(item.date)}</span>
                     ${newBadge}
-                </h3>
-                ${item.description ? `<div class="article-subtitle">${item.description}</div>` : ''}
-                <div class="article-meta">
-                    <span class="article-date">${formatDate(item.date)}</span>${item.author ? ` • <span class="article-author"><span>${item.author}</span>${item.profile_picture ? `<img src="${item.profile_picture}" alt="${item.author}" class="author-avatar">` : ''}</span>` : ''}
+                    <div class="article-tags">${tagsHTML}</div>
                 </div>
-                ${tagsHTML}
-                <div class="article-summary">
-                    <p>${summary}</p>
+                <h3 class="ct-card-title article-title"><a href="${item.url}">${item.title}</a></h3>
+                ${item.description ? `<p class="ct-card-desc">${item.description}</p>` : ''}
+                ${summary ? `<p class="ct-card-excerpt">${summary}</p>` : ''}
+                <div class="ct-card-foot">
+                    ${item.author ? `<span class="ct-card-author">${item.profile_picture ? `<img src="${item.profile_picture}" alt="${item.author}" class="ct-card-avatar">` : ''}${item.author}</span>` : '<span></span>'}
+                    <a href="${item.url}" class="read-more ct-card-more">Read More</a>
                 </div>
-                <a href="${item.url}" class="read-more ${type}">Read More</a>
-            </div>
+            </article>
         `;
     }
     
@@ -111,12 +100,12 @@ document.addEventListener('DOMContentLoaded', function() {
             // If no content found
             if (featuredContent.length === 0) {
                 combinedContainer.innerHTML = `
-                    <div style="text-align: center; padding: 40px; color: #999;">
+                    <div style="text-align: center; padding: 40px; color: var(--overlay2);">
                         <h3>No content available at this time</h3>
                         <p>Check back soon for new research articles and writeups!</p>
                         <div style="margin-top: 20px;">
-                            <a href="/research/" style="color: #58a6ff; margin-right: 20px;">Browse Research</a>
-                            <a href="/writeups/" style="color: #6bff77ff;">Browse Writeups</a>
+                            <a href="/research/" style="color: var(--blue); margin-right: 20px;">Browse Research</a>
+                            <a href="/writeups/" style="color: var(--green);">Browse Writeups</a>
                         </div>
                     </div>
                 `;
@@ -125,12 +114,12 @@ document.addEventListener('DOMContentLoaded', function() {
         } catch (error) {
             console.error('Error loading content:', error);
             combinedContainer.innerHTML = `
-                <div style="text-align: center; padding: 40px; color: #6bff77ff;">
+                <div style="text-align: center; padding: 40px; color: var(--overlay2);">
                     <h3>Failed to load content</h3>
                     <p>Please try refreshing the page or visit our content sections directly.</p>
                     <div style="margin-top: 20px;">
-                        <a href="/research/" style="color: #58a6ff; margin-right: 20px;">Visit Research</a>
-                        <a href="/writeups/" style="color: #6bff77ff;">Visit Writeups</a>
+                        <a href="/research/" style="color: var(--blue); margin-right: 20px;">Visit Research</a>
+                        <a href="/writeups/" style="color: var(--green);">Visit Writeups</a>
                     </div>
                 </div>
             `;
