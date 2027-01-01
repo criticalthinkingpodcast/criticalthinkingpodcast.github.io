@@ -29,11 +29,6 @@ What i found is a universal CSP bypass that only needs HTMLI and iframable page,
 
 I made a [CTF challenge](https://lab.ctbb.show/research/challenge-not-just-another-xss) about it so it can be explained easily. Congrats to the solvers there 🎉 Any other solves were AI hallucinations.
 
-**Table of Contents**:
-
-* TOC
-{:toc}
-
 ## My Challenge
 
 This challenge was first hosted at [PwnSec CTF 2026](https://ctftime.org/event/3159) (["Ibrahim's tea"](https://github.com/Macabely/my-ctf-challenges/tree/main/PwnSecCTF-2026/Ibrahim's%20tea/Ibrahim's%20tea)) and got 8 solves; they were all unintended because I added `--js-flags="--jitless"` instead of `--js-flags=--jitless` in the bot flags and the Chrome version had a couple of V8 CVEs that give you read/write in the bot container. I got annoyed; later on, one person "Zonkor" opened some tickets for hints. I gave him all the hints in the world (because I didn't really care :) ) and he managed to solve it about 2 hours after the CTF finished.
